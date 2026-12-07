@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101524" />
+  <title>SUMMIT — A Celeste-inspired climb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▲</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Summit home"><span class="brand-mark">▲</span><span>SUMMIT<small>THE LONG WAY UP</small></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span id="room-name">THE LOWLANDS</span><i></i><span id="room-count">01 / 05</span></div>
+      <button class="icon-btn" id="sound-btn" title="Toggle sound" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="hud">
+      <div class="hud-label">ALTITUDE <b id="altitude">000 m</b></div>
+      <div class="progress-track"><div id="progress-fill"></div><span class="progress-pin"></span></div>
+      <div class="hud-label right">CRYSTALS <b><span class="gem-small">◆</span> <span id="gems">0</span> / 5</b></div>
+    </section>
+    <div class="room-title"><span id="room-kicker">01 — THE LOWLANDS</span><h1 id="room-title">A quiet beginning.</h1></div>
+    <div class="toast" id="toast"></div>
+    <div class="controls-hint" id="control-hint"><span class="key">A</span><span class="key">D</span> MOVE <span class="hint-sep">·</span><span class="key wide">SPACE</span> JUMP <span class="hint-sep">·</span><span class="key">X</span> DASH</div>
+    <footer class="bottom-ui">
+      <div class="run-stats"><span><b id="death-count">00</b><small>FALLS</small></span><i></i><span><b id="timer">00:00</b><small>TIME</small></span></div>
+      <button class="pause-btn" id="pause-btn"><span>Ⅱ</span> <span>PAUSE</span><kbd>ESC</kbd></button>
+    </footer>
+    <div class="overlay" id="start-overlay">
+      <div class="overlay-card intro-card">
+        <div class="eyebrow"><span></span> A MOUNTAIN-SIDE PLATFORMER</div>
+        <h2>Every summit<br>starts <em>somewhere.</em></h2>
+        <p>Five quiet places. One impossible mountain. Keep climbing.</p>
+        <button class="primary-btn" id="start-btn">BEGIN THE CLIMB <span>↗</span></button>
+        <div class="mini-controls"><span>← → / A D <small>MOVE</small></span><span>SPACE <small>JUMP</small></span><span>X <small>DASH</small></span></div>
+      </div>
+      <div class="overlay-note">A SMALL GAME ABOUT GETTING BACK UP</div>
+    </div>
+    <div class="overlay hidden" id="pause-overlay">
+      <div class="overlay-card compact-card"><div class="eyebrow">TAKE YOUR TIME</div><h2>Paused.</h2><p>The mountain will wait.</p><button class="primary-btn" id="resume-btn">KEEP CLIMBING <span>↗</span></button><button class="text-btn" id="restart-btn">Restart this climb</button></div>
+    </div>
+    <div class="overlay hidden" id="finish-overlay">
+      <div class="overlay-card compact-card"><div class="eyebrow">YOU MADE IT</div><h2>The view<br>was <em>worth it.</em></h2><p id="finish-summary">Five places climbed. A little more sky.</p><button class="primary-btn" id="again-btn">CLIMB AGAIN <span>↗</span></button></div>
+    </div>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <div class="move-pad"><button data-key="left">←</button><button data-key="right">→</button></div>
+      <div class="action-pad"><button data-key="dash">DASH</button><button data-key="jump">JUMP</button></div>
+    </div>
+    <div class="loading" id="loading">FINDING THE TRAIL<span> ···</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
